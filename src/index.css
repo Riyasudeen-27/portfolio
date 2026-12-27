@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0b0c0e;
+  --color-surface: #111316;
+  --color-surface-elevated: #16191e;
+  --color-ivory: #f3efe7;
+  --color-stone: #aba599;
+  --color-muted: #6e6a63;
+  --color-champagne: #c8a97e;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #0b0c0e;
+  --bg-elevated: #111316;
+  --bg-soft: #171a1f;
+  --ink-primary: #f3efe7;
+  --ink-secondary: #aba599;
+  --ink-muted: #767168;
+  --accent-champagne: #c8a97e;
+  --border-hairline: rgba(243, 239, 231, 0.11);
+  --border-strong: rgba(200, 169, 126, 0.36);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: auto; /* Lenis controls smooth scrolling */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button,
+    body.custom-cursor-active input,
+    body.custom-cursor-active textarea,
+    body.custom-cursor-active select {
+      cursor: none !important;
+    }
+  }
+}
+
+/* Tactile fine matte editorial grain — subtle museum-print feel */
+.editorial-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Ultra-clean seamless radial feather so hero portrait dissolves into obsidian */
+.hero-portrait-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.82) 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 68% 82% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.82) 72%, transparent 98%);
+}
+
+/* Smooth hairline link underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: var(--accent-champagne);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0c0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(243, 239, 231, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 126, 0.55);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
