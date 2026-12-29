@@ -1,4 +1,6 @@
-# Riyasudeen R — Portfolio
+<p align="center">
+  <a href="https://riyasudeen-r-portfolio.netlify.app/"><img src="assets/banner.svg" alt="Riyasudeen R portfolio — MIS and Data Analyst, React, TypeScript and Vite, live on Netlify" width="100%"></a>
+</p>
 
 MIS & Data Analyst portfolio built with React, TypeScript and Vite.
 
@@ -13,3 +15,7 @@ Experience, skills in Excel, Power BI and SQL, and selected project case studies
 npm install
 npm run dev
 ```
+
+<p align="center">
+  <img src="assets/footer-v4.svg" alt="Accurate, traceable, useful for a decision" width="100%">
+</p>
